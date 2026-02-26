@@ -1,0 +1,155 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #1a1a2e;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: #e0e0e0;
+}
+
+.container {
+  text-align: center;
+}
+
+h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  margin-bottom: 1rem;
+  background: linear-gradient(135deg, #e94560, #0f3460);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+#scoreboard {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-bottom: 1rem;
+}
+
+.score-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.score-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.score-label.x {
+  color: #e94560;
+}
+
+.score-label.o {
+  color: #00d2ff;
+}
+
+.score-label.draw {
+  color: #ffc107;
+}
+
+.score-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #e0e0e0;
+}
+
+#status {
+  font-size: 1.2rem;
+  min-height: 2rem;
+  margin-bottom: 1.5rem;
+  color: #a0a0b8;
+  font-weight: 500;
+}
+
+#board {
+  border-collapse: collapse;
+  margin: 0 auto 2rem;
+}
+
+#board td {
+  width: 100px;
+  height: 100px;
+  text-align: center;
+  vertical-align: middle;
+  font-size: 2.4rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: 2px solid #16213e;
+  background: #0f3460;
+  transition: background 0.2s, transform 0.1s;
+  user-select: none;
+}
+
+#board td:hover {
+  background: #1a4a7a;
+}
+
+#board td.played {
+  cursor: default;
+}
+
+#board td.played:hover {
+  background: #0f3460;
+}
+
+#board td.x {
+  color: #e94560;
+  text-shadow: 0 0 12px rgba(233, 69, 96, 0.4);
+}
+
+#board td.o {
+  color: #00d2ff;
+  text-shadow: 0 0 12px rgba(0, 210, 255, 0.4);
+}
+
+#board td:active:not(.played) {
+  transform: scale(0.95);
+}
+
+#reset {
+  padding: 0.75rem 2.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #e0e0e0;
+  background: #e94560;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  letter-spacing: 0.03em;
+}
+
+#reset:hover {
+  background: #c73a52;
+}
+
+#reset:active {
+  transform: scale(0.97);
+}
+
+.winner-text {
+  color: #e94560;
+  font-weight: 700;
+  font-size: 1.4rem;
+}
+
+.draw-text {
+  color: #ffc107;
+  font-weight: 700;
+  font-size: 1.4rem;
+}

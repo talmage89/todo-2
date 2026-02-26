@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tic-Tac-Toe</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Tic-Tac-Toe</h1>
+      <div id="scoreboard">
+        <div class="score-item"><span class="score-label x">X</span><span id="score-x" class="score-value">0</span></div>
+        <div class="score-item"><span class="score-label draw">Draw</span><span id="score-draw" class="score-value">0</span></div>
+        <div class="score-item"><span class="score-label o">O</span><span id="score-o" class="score-value">0</span></div>
+      </div>
+      <div id="status"></div>
+      <table id="board"></table>
+      <button id="reset">Reset</button>
+    </div>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
