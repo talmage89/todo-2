@@ -19,13 +19,16 @@ const winPatterns = [
 function checkWinner() {
   for (const [a, b, c] of winPatterns) {
     if (board[a] && board[a] === board[b] && board[a] === board[c]) {
-      return board[a];
+      return { winner: board[a], cells: [a, b, c] };
     }
   }
-  return board.every(Boolean) ? "draw" : null;
+  return board.every(Boolean) ? { winner: "draw", cells: [] } : null;
 }
 
 function render() {
+  const result = gameOver ? checkWinner() : null;
+  const winCells = result ? result.cells : [];
+
   boardEl.innerHTML = "";
   for (let row = 0; row < 3; row++) {
     const tr = document.createElement("tr");
@@ -39,6 +42,9 @@ function render() {
       if (gameOver) {
         td.classList.add("played");
       }
+      if (winCells.includes(idx)) {
+        td.classList.add("win-cell");
+      }
       td.addEventListener("click", () => handleClick(idx));
       tr.appendChild(td);
     }
@@ -46,13 +52,12 @@ function render() {
   }
 
   statusEl.className = "";
-  if (gameOver) {
-    const result = checkWinner();
-    if (result === "draw") {
-      statusEl.textContent = "It's a draw!";
+  if (gameOver && result) {
+    if (result.winner === "draw") {
+      statusEl.textContent = "Draw";
       statusEl.classList.add("draw-text");
     } else {
-      statusEl.textContent = `${result} wins!`;
+      statusEl.textContent = `${result.winner} wins!`;
       statusEl.classList.add("winner-text");
     }
   } else {
@@ -66,10 +71,10 @@ function handleClick(idx) {
   const result = checkWinner();
   if (result) {
     gameOver = true;
-    if (result === "draw") {
+    if (result.winner === "draw") {
       score.draw++;
     } else {
-      score[result]++;
+      score[result.winner]++;
     }
     renderScore();
   } else {
@@ -86,9 +91,16 @@ resetBtn.addEventListener("click", () => {
 });
 
 function renderScore() {
-  scoreXEl.textContent = score.X;
-  scoreOEl.textContent = score.O;
-  scoreDrawEl.textContent = score.draw;
+  const els = { X: scoreXEl, O: scoreOEl, draw: scoreDrawEl };
+  for (const [key, el] of Object.entries(els)) {
+    const oldVal = el.textContent;
+    el.textContent = score[key];
+    if (el.textContent !== oldVal) {
+      el.classList.remove("score-bump");
+      void el.offsetWidth;
+      el.classList.add("score-bump");
+    }
+  }
 }
 
 render();

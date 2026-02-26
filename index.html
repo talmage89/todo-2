@@ -4,19 +4,49 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Tic-Tac-Toe</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/style.css" />
   </head>
   <body>
+    <div class="noise"></div>
     <div class="container">
-      <h1>Tic-Tac-Toe</h1>
-      <div id="scoreboard">
-        <div class="score-item"><span class="score-label x">X</span><span id="score-x" class="score-value">0</span></div>
-        <div class="score-item"><span class="score-label draw">Draw</span><span id="score-draw" class="score-value">0</span></div>
-        <div class="score-item"><span class="score-label o">O</span><span id="score-o" class="score-value">0</span></div>
+      <div class="header">
+        <div class="deco-line left"></div>
+        <h1>Tic-Tac-Toe</h1>
+        <div class="deco-line right"></div>
       </div>
+
+      <div id="scoreboard">
+        <div class="score-item x">
+          <span class="score-label">X</span>
+          <span class="score-divider"></span>
+          <span id="score-x" class="score-value">0</span>
+        </div>
+        <div class="score-item draw">
+          <span class="score-label">Draw</span>
+          <span class="score-divider"></span>
+          <span id="score-draw" class="score-value">0</span>
+        </div>
+        <div class="score-item o">
+          <span class="score-label">O</span>
+          <span class="score-divider"></span>
+          <span id="score-o" class="score-value">0</span>
+        </div>
+      </div>
+
       <div id="status"></div>
-      <table id="board"></table>
-      <button id="reset">Reset</button>
+
+      <div class="board-frame">
+        <div class="corner tl"></div>
+        <div class="corner tr"></div>
+        <div class="corner bl"></div>
+        <div class="corner br"></div>
+        <table id="board"></table>
+      </div>
+
+      <button id="reset">New Game</button>
     </div>
     <script type="module" src="/main.js"></script>
   </body>
